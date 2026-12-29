@@ -210,7 +210,10 @@ svg("toolkit", 221, body)
 for name, s, col in [("linkedin", "LinkedIn ↗", BLUE), ("blog", "Tech blog ↗", TEAL)]:
     svg(name, 70, box(5, 5, 415, 60, BG, 16, col) + t(212, 43, s, 21, TEXT, 700, 'text-anchor="middle"'), 425)
 
+PAGE = 720  # display width in pixels; cards are drawn 850 wide, so lower this to make everything smaller
+
 def img(name, alt, width="100%"):
+    width = round(PAGE * int(width.rstrip("%")) / 100)  # pixels; GitHub still shrinks them on narrow screens
     return (f'<picture><source media="(prefers-color-scheme: light)" srcset="./img/{name}-light.svg">'
             f'<img src="./img/{name}.svg" width="{width}" alt="{escape(alt)}" /></picture>')
 
