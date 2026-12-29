@@ -3,5 +3,5 @@
 - [x] T002 Check image and link URLs (SC-003)
 - [x] T003 Render preview: desktop, phone, light, dark (SC-004)
 - [x] T003a Rebuild as card dashboard (FR-012) and re-check
-- [ ] T004 Owner review (SC-005)
-- [ ] T005 Commit and push, only after approval
+- [x] T004 Owner review (SC-005)
+- [x] T005 Commit and push, only after approval
