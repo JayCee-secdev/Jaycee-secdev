@@ -24,8 +24,8 @@ Juan's best work is.
 
 1. **Given** the profile page, **When** the first screen is read, **Then** the reader sees the
    name and the Software Engineer (TDP) role at Capital One, New York, starting February 2027.
-2. **Given** the page, **When** the reader scrolls once, **Then** the Capital One project is the
-   first and most prominent piece of work.
+2. **Given** the page, **When** the reader scrolls once, **Then** the toolkit and public projects
+   come before the internship.
 
 ### User Story 2 - A person, not a resume (Priority: P2)
 
@@ -64,10 +64,10 @@ An interested reader checks skills and projects, then gets in touch.
 ### Functional Requirements
 
 - **FR-001**: The page MUST open with name, incoming role, location and start month.
-- **FR-002**: The Capital One internship MUST be the featured work, focused on its infrastructure,
-  without financial figures.
-- **FR-003**: Other projects MUST include the AWS IAM Dashboard, described as a completed
-  contribution, and MAY include NexusHACKS. GetHired.ai MUST NOT be a headline project.
+- **FR-002**: The Capital One internship MUST be a brief, high-level summary with no internal
+  architecture, scale or financial figures.
+- **FR-003**: The toolkit and public projects MUST be the focus, showing architecture and
+  decisions that can be verified in public code.
 - **FR-004**: The page MUST state that the AWS Certified Cloud Practitioner is in progress.
 - **FR-005**: The page MUST keep CompTIA Security+ (with its verification link) and the CTF win.
 - **FR-006**: The page MUST include interests (technology, Real Madrid and soccer, NBA, creating
