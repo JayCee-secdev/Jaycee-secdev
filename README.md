@@ -1,76 +1,61 @@
-# Hi, I'm Juan Hernandez! 👋
-[![Typing SVG](https://readme-typing-svg.demolab.com/?lines=Software+Engineering;Cybersecurity)](https://git.io/typing-svg)
+<div align="center">
 
-I'm a Cybersecurity Master's student at FIU and a Software Engineer who recently built artifact lifecycle infrastructure at Capital One. My mission is to build resilient systems and help fellow developers integrate security into the development lifecycle.
+<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/94.gif" alt="Animated Gengar, my favorite Pokémon" height="110">
 
----
+# Hi, I'm Juan Hernandez 👋
 
-## 💼 Experience
-
-**Software Engineering Intern — Artifactory Team, Capital One** | June 2026 – August 2026
-- Built the artifact discovery engine at the core of a 300M+ artifact lifecycle system, applying parameter-driven logic to flag stale, untested, or outdated artifacts for archival in JFrog Artifactory.
-- Contributed to an event-driven pipeline (Go, AWS Lambda, SQS, DynamoDB) automating end-to-end archival — projected **$500K+ in yearly storage/ops savings**.
-- Delivered a functional MVP in 4 weeks using spec-driven agentic workflows (Speckit, Claude Code), ramping up in Go as a new language.
-
----
-
-## 🛠️ Tech Stack & Skills
-
-**Languages**\
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-
-**Cloud & Infrastructure**\
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=for-the-badge&logo=terraform&logoColor=white)
-![Network Security](https://img.shields.io/badge/Network%20Security-00599C?style=for-the-badge&logo=cisco&logoColor=white)
-
-**Frameworks & Data**\
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-
----
-
-## 🛡️ Cybersecurity Highlights
-
-[![CompTIA Security+](https://img.shields.io/badge/CompTIA-Security%2B-FF0000?style=for-the-badge&logo=comptia&logoColor=white)](https://www.credly.com/badges/7e967b2e-3344-44a5-981e-fda87e3b50c2/public_url)
-
-* **CompTIA Security+ Certified** — earned September 2025
-* **CTF Winner** — 2025 INIT FIU FlagOps CTF
-
----
-
-## 💻 Featured Projects
-
-### AWS IAM Dashboard
-*Python (Flask, boto3), AWS (Cognito, API Gateway, Lambda), Terraform — Feb 2026–Present*
-- Built a serverless backend monitoring solution using AWS Lambda and API Gateway to detect and visualize IAM misconfigurations in real time.
-- Secured OAuth2 token exchanges and identity lifecycle management via event-driven microservices with AWS Cognito.
-- Achieved 100% configuration consistency across deployments by automating infrastructure provisioning with Terraform (IaC).
-
-### NexusHACKS — Backend
-*Node.js, Express, Google Gemini API, PostgreSQL — September 2025*
-- Built the backend architecture for a hackathon team-formation platform: authentication, profile management, team logic, and real-time chat.
-- Integrated the Google Gemini API for intelligent teammate matching.
-- Delivered a secure, working prototype demoed at ShellHacks 2025.
-
----
-
-## ✍️ Writing & Community
-
-I write about integrating security into the development lifecycle and lessons learned building real systems.
-
-- **Software Development:** Writing clean, maintainable code in Python and JS.
-- **Security Insights:** Practical ways to bake security into the dev lifecycle.
-
----
-
-## 📫 Connect with me
+**Incoming Software Engineer, Technology Development Program at Capital One**<br>
+New York · Starting February 2027
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hernandezjuan24)
 [![Blog](https://img.shields.io/badge/Blog-FF5722?style=for-the-badge&logo=blogger&logoColor=white)](https://jaycee-secdev.github.io/tech-blog/)
+
+</div>
+
+I like building new things and finding creative ways through hard problems. My background is in software and security, and I'm finishing my Master's in Cybersecurity at FIU this spring.
+
+## 🎴 Trainer Card
+
+<table>
+<tr><td><b>🎓 Training</b></td><td>M.S. Cybersecurity, FIU (finishing spring 2027)</td></tr>
+<tr><td><b>📚 Current quest</b></td><td>AWS Certified Cloud Practitioner (in progress)</td></tr>
+<tr><td><b>🗣️ Languages</b></td><td>English and Spanish, both native</td></tr>
+<tr><td><b>👻 Favorite Pokémon</b></td><td>Gengar</td></tr>
+</table>
+
+## ⭐ Featured: Artifact Lifecycle System at Capital One
+
+**Software Engineering Intern, Artifactory Team** · June – August 2026
+
+- Built the discovery engine at the core of a **300M+ artifact** lifecycle system, flagging stale, untested or outdated artifacts for archival in JFrog Artifactory.
+- Contributed to an event-driven pipeline (Go, AWS Lambda, SQS, DynamoDB) that automates archival, with a projected **$500K+ in yearly storage and operations savings**.
+- Delivered a working MVP in 4 weeks while learning Go, using spec-driven agentic workflows (Speckit, Claude Code).
+
+## 🧭 More Adventures
+
+**AWS IAM Dashboard** · *Python, Flask, AWS Lambda, API Gateway, Cognito, Terraform*<br>
+A serverless dashboard that detects and visualizes IAM misconfigurations. My part, now complete, included the Lambda and API Gateway backend, Cognito sign-in security and Terraform provisioning.
+
+**[NexusHACKS](https://github.com/JayCee-secdev/NexusHACK---ShellHacks-2025-Project)** · *Node.js, Express, PostgreSQL, Gemini API*<br>
+The backend for a hackathon team-finding app, demoed at ShellHacks 2025: authentication, profiles, teams, real-time chat and AI-assisted teammate matching.
+
+## 🎒 Toolkit
+
+**Languages:** Python · Go · Java · JavaScript<br>
+**Cloud and security:** AWS · Terraform · Network Security<br>
+**Frameworks and data:** Flask · React · Node.js · PostgreSQL · MongoDB
+
+## 🏅 Badges Earned
+
+- **[CompTIA Security+](https://www.credly.com/badges/7e967b2e-3344-44a5-981e-fda87e3b50c2/public_url)** (September 2025)
+- **Winner, FlagOps CTF** by INIT FIU (2025)
+
+## ⚽ Off the Clock
+
+Tech, of course. Also Real Madrid, the NBA and making new things. My favorite Pokémon generation is the fifth, and when it's Gen 3, I pick Treecko every time.
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/252.gif" alt="Animated Treecko, my Gen 3 starter" height="70">
+
+</div>
