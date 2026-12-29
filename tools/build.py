@@ -63,7 +63,7 @@ def textwidth(s, size):
     em = sum(.27 if c in "ijlI.'| " else .36 if c in "frt()-" else .86 if c in "mwMW" else .68 if c.isupper() else .56 for c in s)
     return em * size
 
-LOGOS = {"TypeScript": "typescript", "Prometheus": "prometheus", "Supabase": "supabase", "Prisma": "prisma", "Chrome MV3": "googlechrome", "Python": "python", "Go": "go", "Java": "openjdk", "JavaScript": "javascript", "AWS": "amazonaws",
+LOGOS = {"Docker": "docker", "TypeScript": "typescript", "Prometheus": "prometheus", "Supabase": "supabase", "Prisma": "prisma", "Chrome MV3": "googlechrome", "Python": "python", "Go": "go", "Java": "openjdk", "JavaScript": "javascript", "AWS": "amazonaws",
          "Terraform": "terraform", "Network Security": "shield", "Flask": "flask", "React": "react",
          "Node.js": "nodedotjs", "PostgreSQL": "postgresql", "MongoDB": "mongodb", "Express": "express",
          "Gemini API": "googlegemini", "boto3": "amazonaws", "Claude Code": "claude"}
@@ -143,10 +143,10 @@ body += t(144, 310, "★ FlagOps CTF winner, 2025", 17, TEAL, 600, 'text-anchor=
 svg("cert", 344, body, 289)
 
 body = card(344, 561) + label(28, 44, "Team project") + t(28, 88, "AWS IAM Dashboard ↗", 30, TEXT, 800)
-body += t(28, 120, "A cloud security dashboard. My merged work:", 18, MUTED)
-for i, line in enumerate(["A Prometheus metrics endpoint in Flask", "Request counts and latency histograms", "A fix so Prometheus could scrape the output"]):
-    body += f'<rect x="28" y="{164 + i*36}" width="7" height="7" fill="{BLUE}"/>' + t(48, 173 + i * 36, line, 18)
-body += chips(28, 279, ["Python", "Flask", "Prometheus"])
+for i, line in enumerate(["A cloud security dashboard that detects and", "visualizes IAM misconfigurations, giving security",
+                          "teams one place to review their AWS posture."]):
+    body += t(28, 134 + i * 30, line, 18, MUTED)
+body += chips(28, 239, ["Python", "Flask", "AWS", "Terraform"]) + chips(28, 279, ["Docker", "Prometheus"])
 svg("aws", 344, body, 561)
 
 body = card(260, 493) + label(28, 44, "Experience") + t(28, 88, "Capital One", 30, TEXT, 800)
@@ -183,13 +183,13 @@ readme = "\n".join([
     '<div align="center">',
     img("hero", "Juan Hernandez, incoming Software Engineer in the Technology Development Program at Capital One, New York, starting February 2027. I like building new things and finding creative solutions."),
     img("facts", "M.S. Cybersecurity at FIU, finishing 2027. Studying for AWS Cloud Practitioner. Native English and Spanish."),
+    img("intern", "Experience: Software Engineering Intern at Capital One, summer 2026. Built a discovery engine for an artifact lifecycle system, using Go and AWS.", "58%")
+    + img("about", "Off the clock: making new things, Real Madrid, the NBA. Favorite Pokémon Gengar, favorite generation fifth, Gen 3 starter Treecko.", "42%"),
     img("toolkit", "Toolkit: Python, Go, Java, JavaScript, TypeScript, AWS, Terraform, Prometheus, Network Security, Flask, React, Node.js, PostgreSQL, MongoDB."),
     link("https://github.com/FIU-INIT-2026-Shellhacks/privvy", img("privvy", "Privvy, a ShellHacks team project: a Chrome extension that flags risky terms before you click agree. A content script finds policy links, a service worker fetches and extracts them, a Supabase Edge Function validates and rate limits, and Gemini returns flags and a summary, cached in Postgres by content hash. I wrote the spec first, guarded fetching against SSRF and cached with no user data.")),
     link("https://github.com/JayCee-secdev/NexusHACK---ShellHacks-2025-Project", img("nexus", "NexusHACKS, a hackathon team finder. I built the backend: a React app calls an Express API backed by PostgreSQL, with server-side sessions in HTTP-only cookies, route modules for auth, users and teams, bcrypt password hashing and Zod validation.")),
-    link("https://github.com/AWS-IAM-Dashboard/IAM-Dashboard", img("aws", "AWS IAM Dashboard, a team cloud security dashboard. My merged work: a Prometheus metrics endpoint in Flask with request counts and latency histograms, and a serialization fix.", "66%"))
+    link("https://github.com/AWS-IAM-Dashboard/IAM-Dashboard", img("aws", "AWS IAM Dashboard, a team project: a cloud security dashboard that detects and visualizes IAM misconfigurations. Python, Flask, AWS, Terraform, Docker and Prometheus.", "66%"))
     + link("https://www.credly.com/badges/7e967b2e-3344-44a5-981e-fda87e3b50c2/public_url", img("cert", "CompTIA Security+ certification, September 2025. Winner of the INIT FIU FlagOps CTF, 2025.", "34%")),
-    img("intern", "Experience: Software Engineering Intern at Capital One, summer 2026. Built a discovery engine for an artifact lifecycle system, using Go and AWS.", "58%")
-    + img("about", "Off the clock: making new things, Real Madrid, the NBA. Favorite Pokémon Gengar, favorite generation fifth, Gen 3 starter Treecko.", "42%"),
     link("https://www.linkedin.com/in/hernandezjuan24", img("linkedin", "LinkedIn", "50%")) + link("https://jaycee-secdev.github.io/tech-blog/", img("blog", "Tech blog", "50%")),
     "</div>", ""])
 (REPO / "README.md").write_text(readme)
