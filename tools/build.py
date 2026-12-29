@@ -9,6 +9,7 @@ SPRITES = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/poke
 # Transparent cards sit on GitHub's own background. Cards are drawn for dark mode, then recolored for light.
 BG, PANEL, LINE, TEXT, MUTED = "none", "#151b23", "#2f3947", "#eef3fb", "#93a1ba"
 BLUE, TEAL = "#5b9bff", "#2dd4bf"  # teal is for highlights only
+PURPLE, GREEN = "#b48cff", "#7ccf6b"  # match the Gengar (header) and Treecko (interests) cards
 
 def sprite(num, x, y, w, h):
     data = base64.b64encode(urllib.request.urlopen(f"{SPRITES}{num}.gif").read()).decode()
@@ -23,7 +24,7 @@ def box(x, y, w, h, fill=BG, r=16, stroke=LINE):
 def label(x, y, s, color=BLUE):
     return t(x, y, s.upper(), 15, color, 700, 'letter-spacing="2.5"')
 
-LIGHT = {TEXT: "#1f2328", MUTED: "#59636e", PANEL: "#f6f8fa", LINE: "#d1d9e0", BLUE: "#0969da", TEAL: "#0f766e"}
+LIGHT = {PURPLE: "#8250df", GREEN: "#1a7f37", TEXT: "#1f2328", MUTED: "#59636e", PANEL: "#f6f8fa", LINE: "#d1d9e0", BLUE: "#0969da", TEAL: "#0f766e"}
 
 def recolor(markup):
     for dark, light in LIGHT.items():
@@ -120,10 +121,10 @@ for old in IMG.glob("*.svg"):
     old.unlink()
 
 svg("hero", 260,
-    card(260)
-    + label(36, 46, "Software engineering · Cybersecurity", TEAL)
+    box(5, 5, 840, 250, stroke=PURPLE)
+    + label(36, 46, "Software engineering · Cybersecurity", PURPLE)
     + t(36, 108, "Juan Hernandez", 54, TEXT, 800)
-    + t(36, 152, "Incoming Software Engineer, TDP", 25, BLUE, 600)
+    + t(36, 152, "Incoming Software Engineer, TDP", 25, PURPLE, 600)
     + t(36, 186, "Capital One · New York · February 2027", 20)
     + t(36, 220, "I like building new things and finding creative solutions.", 17, MUTED)
     + sprite(94, 612, 42, 200, 180))
@@ -189,7 +190,7 @@ body += bullets(158, ["Built a discovery engine that finds stale artifacts so th
 body += chips(36, 240, ["Go", "AWS", "Claude Code", "Speckit"])
 svg("intern", 305, body)
 
-body = card(183) + label(36, 44, "Off the clock")
+body = box(5, 5, 840, 173, stroke=GREEN) + label(36, 44, "Off the clock", GREEN)
 for x, lines in [(36, ["Making new things", "Real Madrid · NBA"]),
                  (340, ["Favorite Pokémon: Gengar", "Favorite generation: 5th", "Gen 3 starter: Treecko"])]:
     for i, line in enumerate(lines):

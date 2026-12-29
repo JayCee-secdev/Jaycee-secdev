@@ -82,11 +82,8 @@ An interested reader checks skills and projects, then gets in touch.
 
 - **FR-012**: The page MUST look like an original dashboard of cards with Pokémon touches. Headings MUST use plain professional language, not video game terms.
 
-- **FR-013**: Cards MUST vary in size and position. The palette MUST be black and blue, with
-  teal only for highlights.
-
-- **FR-014**: Project cards MUST have subtle animation that hides no information and stops for
-  visitors who prefer reduced motion.
+- **FR-013**: Cards MUST vary in size and position. The palette is mainly blue with teal highlights; the header card uses
+  Gengar purple and the interests card Treecko green.
 
 ## Success Criteria *(mandatory)*
 
