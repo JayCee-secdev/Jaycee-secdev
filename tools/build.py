@@ -149,17 +149,21 @@ for i, line in enumerate(["A cloud security dashboard that detects and", "visual
 body += chips(28, 239, ["Python", "Flask", "AWS", "Terraform"]) + chips(28, 279, ["Docker", "Prometheus"])
 svg("aws", 344, body, 561)
 
-body = card(260, 493) + label(28, 44, "Experience") + t(28, 88, "Capital One", 30, TEXT, 800)
-body += t(28, 118, "Software Engineering Intern · Summer 2026", 17, MUTED)
-body += t(28, 152, "Built a discovery engine for an artifact", 18) + t(28, 177, "lifecycle system.", 18)
-body += chips(28, 196, ["Go", "AWS"])
-svg("intern", 260, body, 493)
+body = card(305) + label(36, 44, "Experience") + t(36, 88, "Capital One", 33, TEXT, 800)
+body += t(36, 118, "Software Engineering Intern, Artifactory Team · June – August 2026", 17, MUTED)
+body += bullets(158, ["Built a discovery engine for an artifact lifecycle system",
+                      "Contributed to the event-driven pipeline around it",
+                      "Shipped a working MVP in 4 weeks while learning Go, using spec-driven workflows"])
+body += chips(36, 240, ["Go", "AWS", "Claude Code"])
+svg("intern", 305, body)
 
-body = card(260, 357) + label(26, 44, "Off the clock")
-for i, line in enumerate(["Making new things", "Real Madrid · NBA", "Favorite Pokémon: Gengar", "Favorite generation: 5th", "Gen 3 starter: Treecko"]):
-    body += t(26, 86 + i * 34, line, 18)
-body += sprite(252, 262, 70, 70, 70)
-svg("about", 260, body, 357)
+body = card(183) + label(36, 44, "Off the clock")
+for x, lines in [(36, ["Making new things", "Real Madrid · NBA"]),
+                 (340, ["Favorite Pokémon: Gengar", "Favorite generation: 5th", "Gen 3 starter: Treecko"])]:
+    for i, line in enumerate(lines):
+        body += t(x, 86 + i * 32, line, 18)
+body += sprite(252, 724, 60, 80, 80)
+svg("about", 183, body)
 
 body = card(221) + label(36, 44, "Toolkit")
 for i, (a, items) in enumerate([("Languages", ["Python", "Go", "Java", "JavaScript", "TypeScript"]),
@@ -183,13 +187,13 @@ readme = "\n".join([
     '<div align="center">',
     img("hero", "Juan Hernandez, incoming Software Engineer in the Technology Development Program at Capital One, New York, starting February 2027. I like building new things and finding creative solutions."),
     img("facts", "M.S. Cybersecurity at FIU, finishing 2027. Studying for AWS Cloud Practitioner. Native English and Spanish."),
-    img("intern", "Experience: Software Engineering Intern at Capital One, summer 2026. Built a discovery engine for an artifact lifecycle system, using Go and AWS.", "58%")
-    + img("about", "Off the clock: making new things, Real Madrid, the NBA. Favorite Pokémon Gengar, favorite generation fifth, Gen 3 starter Treecko.", "42%"),
+    img("intern", "Experience: Software Engineering Intern on the Artifactory Team at Capital One, June to August 2026. Built a discovery engine for an artifact lifecycle system, contributed to the event-driven pipeline around it, and shipped a working MVP in 4 weeks while learning Go, using spec-driven workflows. Go, AWS, Claude Code."),
     img("toolkit", "Toolkit: Python, Go, Java, JavaScript, TypeScript, AWS, Terraform, Prometheus, Network Security, Flask, React, Node.js, PostgreSQL, MongoDB."),
     link("https://github.com/FIU-INIT-2026-Shellhacks/privvy", img("privvy", "Privvy, a ShellHacks team project: a Chrome extension that flags risky terms before you click agree. A content script finds policy links, a service worker fetches and extracts them, a Supabase Edge Function validates and rate limits, and Gemini returns flags and a summary, cached in Postgres by content hash. I wrote the spec first, guarded fetching against SSRF and cached with no user data.")),
     link("https://github.com/JayCee-secdev/NexusHACK---ShellHacks-2025-Project", img("nexus", "NexusHACKS, a hackathon team finder. I built the backend: a React app calls an Express API backed by PostgreSQL, with server-side sessions in HTTP-only cookies, route modules for auth, users and teams, bcrypt password hashing and Zod validation.")),
     link("https://github.com/AWS-IAM-Dashboard/IAM-Dashboard", img("aws", "AWS IAM Dashboard, a team project: a cloud security dashboard that detects and visualizes IAM misconfigurations. Python, Flask, AWS, Terraform, Docker and Prometheus.", "66%"))
     + link("https://www.credly.com/badges/7e967b2e-3344-44a5-981e-fda87e3b50c2/public_url", img("cert", "CompTIA Security+ certification, September 2025. Winner of the INIT FIU FlagOps CTF, 2025.", "34%")),
+    img("about", "Off the clock: making new things, Real Madrid, the NBA. Favorite Pokémon Gengar, favorite generation fifth, Gen 3 starter Treecko."),
     link("https://www.linkedin.com/in/hernandezjuan24", img("linkedin", "LinkedIn", "50%")) + link("https://jaycee-secdev.github.io/tech-blog/", img("blog", "Tech blog", "50%")),
     "</div>", ""])
 (REPO / "README.md").write_text(readme)
