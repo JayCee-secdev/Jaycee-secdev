@@ -206,6 +206,10 @@ for i, (a, items) in enumerate([("Languages", ["Python", "Go", "Java", "JavaScri
     body += t(36, y + 22, a, 16, MUTED) + chips(196, y, items)
 svg("toolkit", 221, body)
 
+body = card(100) + label(36, 41, "Giving back")
+body += t(36, 71, "I like contributing to others, which is why I started my tech blog.", 18)
+svg("community", 100, body)
+
 for name, s, col in [("linkedin", "LinkedIn ↗", BLUE), ("blog", "Tech blog ↗", TEAL)]:
     svg(name, 70, box(5, 5, 415, 60, BG, 16, col) + t(212, 43, s, 21, TEXT, 700, 'text-anchor="middle"'), 425)
 
@@ -230,6 +234,7 @@ readme = "\n".join([
     link("https://github.com/AWS-IAM-Dashboard/IAM-Dashboard", img("aws", "AWS IAM Dashboard, a team project: a cloud security dashboard that detects and visualizes IAM misconfigurations. Python, Flask, AWS, Terraform, Docker and Prometheus.", "66%"))
     + link("https://www.credly.com/badges/7e967b2e-3344-44a5-981e-fda87e3b50c2/public_url", img("cert", "CompTIA Security+ certification, September 2025. Winner of the INIT FIU FlagOps CTF, 2025.", "34%")),
     img("about", "Off the clock: making new things, Real Madrid, the NBA. Favorite Pokémon Gengar, favorite generation fifth, Gen 3 starter Treecko."),
+    img("community", "Giving back: I like contributing to others, which is why I started my tech blog."),
     link("https://www.linkedin.com/in/hernandezjuan24", img("linkedin", "LinkedIn", "50%")) + link("https://jaycee-secdev.github.io/tech-blog/", img("blog", "Tech blog", "50%")),
     "</div>", ""])
 (REPO / "README.md").write_text(readme)
