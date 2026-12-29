@@ -23,8 +23,7 @@ def box(x, y, w, h, fill=BG, r=16, stroke=LINE):
 def label(x, y, s, color=BLUE):
     return t(x, y, s.upper(), 15, color, 700, 'letter-spacing="2.5"')
 
-LIGHT = {TEXT: "#1f2328", MUTED: "#59636e", PANEL: "#f6f8fa", LINE: "#d1d9e0", BLUE: "#0969da", TEAL: "#0f766e",
-         "#0d2554": "#cfe4ff"}
+LIGHT = {TEXT: "#1f2328", MUTED: "#59636e", PANEL: "#f6f8fa", LINE: "#d1d9e0", BLUE: "#0969da", TEAL: "#0f766e"}
 
 def recolor(markup):
     for dark, light in LIGHT.items():
@@ -121,8 +120,7 @@ for old in IMG.glob("*.svg"):
     old.unlink()
 
 svg("hero", 260,
-    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2554"/><stop offset=".75" stop-color="#0d2554" stop-opacity="0"/></linearGradient></defs>'
-    + box(5, 5, 840, 250, "url(#g)")
+    card(260)
     + label(36, 46, "Software engineering · Cybersecurity", TEAL)
     + t(36, 108, "Juan Hernandez", 54, TEXT, 800)
     + t(36, 152, "Incoming Software Engineer, TDP", 25, BLUE, 600)
