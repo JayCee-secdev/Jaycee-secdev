@@ -53,6 +53,8 @@ def icon(name, x, y, size=18, color=TEXT):
     color = BRAND.get(name, color)
     if name == "shield":
         d = "M12 1 3 5v6c0 6 4 10 9 12 5-2 9-6 9-12V5z"
+    elif name == "doc":
+        d = "M5 2h10l5 5v15H5zm9 2v4h4zM8 11v2h9v-2zm0 4v2h9v-2z"
     elif name == "search":
         d = "M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"
     else:
@@ -63,7 +65,7 @@ def textwidth(s, size):
     em = sum(.27 if c in "ijlI.'| " else .36 if c in "frt()-" else .86 if c in "mwMW" else .68 if c.isupper() else .56 for c in s)
     return em * size
 
-LOGOS = {"Docker": "docker", "TypeScript": "typescript", "Prometheus": "prometheus", "Supabase": "supabase", "Prisma": "prisma", "Chrome MV3": "googlechrome", "Python": "python", "Go": "go", "Java": "openjdk", "JavaScript": "javascript", "AWS": "amazonaws",
+LOGOS = {"Speckit": "doc", "Docker": "docker", "TypeScript": "typescript", "Prometheus": "prometheus", "Supabase": "supabase", "Prisma": "prisma", "Chrome MV3": "googlechrome", "Python": "python", "Go": "go", "Java": "openjdk", "JavaScript": "javascript", "AWS": "amazonaws",
          "Terraform": "terraform", "Network Security": "shield", "Flask": "flask", "React": "react",
          "Node.js": "nodedotjs", "PostgreSQL": "postgresql", "MongoDB": "mongodb", "Express": "express",
          "Gemini API": "googlegemini", "boto3": "amazonaws", "Claude Code": "claude"}
@@ -85,6 +87,34 @@ def node(x, y, w, title, sub, logo, color=LINE):
     mid = x + w / 2
     return (box(x, y, w, 100, PANEL, 10, color) + icon(logo, mid - 14, y + 12, 28, TEAL if color == TEAL else TEXT)
             + t(mid, y + 64, title, 16, TEXT, 700, 'text-anchor="middle"') + t(mid, y + 85, sub, 14, MUTED, 400, 'text-anchor="middle"'))
+
+STEP = 0.9  # seconds each hop of a diagram takes
+CALM = '<style>@media (prefers-reduced-motion: reduce){.fx{display:none}}</style>'
+
+def flow(nodes, arrows):
+    """nodes: (x, y, width) in the order they light up. arrows: (x1, y1, x2, y2, step)."""
+    total = len(nodes) * STEP
+    slot = 1 / len(nodes)
+    out = CALM + '<g class="fx">'
+    for i, (x, y, w) in enumerate(nodes):
+        out += (f'<rect x="{x}" y="{y}" width="{w}" height="100" rx="10" fill="none" stroke="{BLUE}" stroke-width="3" opacity="0">'
+                f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{slot / 2:.3f};{slot:.3f};1" dur="{total}s" begin="{i * STEP}s" repeatCount="indefinite"/></rect>')
+    for x1, y1, x2, y2, i in arrows:
+        timing = f'dur="{total}s" begin="{i * STEP + STEP / 2}s" repeatCount="indefinite"'
+        out += (f'<circle cx="{x1}" cy="{y1}" r="5" fill="{TEAL}" opacity="0">'
+                f'<animate attributeName="cx" values="{x1};{x2};{x2}" keyTimes="0;{slot:.3f};1" {timing}/>'
+                f'<animate attributeName="cy" values="{y1};{y2};{y2}" keyTimes="0;{slot:.3f};1" {timing}/>'
+                f'<animate attributeName="opacity" values="1;0" keyTimes="0;{slot:.3f}" calcMode="discrete" {timing}/></circle>')
+    return out + "</g>"
+
+def scanner(cx, cy, r):
+    out = CALM + "".join(f'<circle cx="{cx}" cy="{cy}" r="{k}" fill="none" stroke="{LINE}" stroke-width="1.5"/>' for k in (r, r * 2 // 3, r // 3))
+    out += (f'<g class="fx"><path d="M{cx} {cy}L{cx} {cy - r}A{r} {r} 0 0 1 {cx + r * 0.87:.1f} {cy - r * 0.5:.1f}Z" fill="{BLUE}" opacity=".35">'
+            f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="4s" repeatCount="indefinite"/></path>')
+    for dx, dy, at in [(17, -9, 0.7), (-14, 13, 2.6)]:
+        out += (f'<circle cx="{cx + dx}" cy="{cy + dy}" r="3.5" fill="{TEAL}" opacity="0">'
+                f'<animate attributeName="opacity" values="1;0;0" keyTimes="0;.4;1" dur="4s" begin="{at}s" repeatCount="indefinite"/></circle>')
+    return out + "</g>"
 
 IMG.mkdir(exist_ok=True)
 for old in IMG.glob("*.svg"):
@@ -121,6 +151,8 @@ body += bullets(408, ["Wrote the spec first: requirements, design and tasks",
                       "Guarded fetching against SSRF: HTTPS only, private addresses rejected",
                       "Cached by a hash of the policy text, with no user data"])
 body += chips(36, 492, ["TypeScript", "Chrome MV3", "Supabase", "Gemini API"])
+body += flow([(36, 140, 172), (238, 140, 172), (440, 140, 172), (642, 140, 172), (440, 270, 172)],
+             [(210, 190, 236, 190, 0), (412, 190, 438, 190, 1), (614, 190, 640, 190, 2), (526, 242, 526, 268, 3)])
 svg("privvy", 557, body)
 
 body = card(427) + label(36, 44, "Public project · ShellHacks 2025") + t(36, 88, "NexusHACKS ↗", 33, TEXT, 800)
@@ -131,6 +163,7 @@ body += bullets(278, ["Server-side sessions stored in Postgres, sent as HTTP-onl
                       "Separate route modules for auth, users and teams",
                       "Passwords hashed with bcrypt, input validated with Zod"])
 body += chips(36, 362, ["Node.js", "Express", "Prisma", "PostgreSQL"])
+body += flow([(36, 140, 200), (325, 140, 200), (614, 140, 200)], [(238, 190, 323, 190, 0), (527, 190, 612, 190, 1)])
 svg("nexus", 427, body)
 
 badge = base64.b64encode((ROOT / "tools" / "assets" / "security-plus").read_bytes()).decode()
@@ -147,14 +180,15 @@ for i, line in enumerate(["A cloud security dashboard that detects and", "visual
                           "teams one place to review their AWS posture."]):
     body += t(28, 134 + i * 30, line, 18, MUTED)
 body += chips(28, 239, ["Python", "Flask", "AWS", "Terraform"]) + chips(28, 279, ["Docker", "Prometheus"])
+body += scanner(492, 76, 42)
 svg("aws", 344, body, 561)
 
 body = card(305) + label(36, 44, "Experience") + t(36, 88, "Capital One", 33, TEXT, 800)
 body += t(36, 118, "Software Engineering Intern, Artifactory Team · June – August 2026", 17, MUTED)
-body += bullets(158, ["Built a discovery engine for an artifact lifecycle system",
-                      "Contributed to the event-driven pipeline around it",
-                      "Shipped a working MVP in 4 weeks while learning Go, using spec-driven workflows"])
-body += chips(36, 240, ["Go", "AWS", "Claude Code"])
+body += bullets(158, ["Built a discovery engine that finds stale artifacts so they can be archived",
+                      "Contributed to the event-driven pipeline that handles the archival",
+                      "Shipped a working MVP in 4 weeks while learning Go"])
+body += chips(36, 240, ["Go", "AWS", "Claude Code", "Speckit"])
 svg("intern", 305, body)
 
 body = card(183) + label(36, 44, "Off the clock")
@@ -187,7 +221,7 @@ readme = "\n".join([
     '<div align="center">',
     img("hero", "Juan Hernandez, incoming Software Engineer in the Technology Development Program at Capital One, New York, starting February 2027. I like building new things and finding creative solutions."),
     img("facts", "M.S. Cybersecurity at FIU, finishing 2027. Studying for AWS Cloud Practitioner. Native English and Spanish."),
-    img("intern", "Experience: Software Engineering Intern on the Artifactory Team at Capital One, June to August 2026. Built a discovery engine for an artifact lifecycle system, contributed to the event-driven pipeline around it, and shipped a working MVP in 4 weeks while learning Go, using spec-driven workflows. Go, AWS, Claude Code."),
+    img("intern", "Experience: Software Engineering Intern on the Artifactory Team at Capital One, June to August 2026. Built a discovery engine that finds stale artifacts so they can be archived, contributed to the event-driven pipeline that handles the archival, and shipped a working MVP in 4 weeks while learning Go. Go, AWS, Claude Code, Speckit."),
     img("toolkit", "Toolkit: Python, Go, Java, JavaScript, TypeScript, AWS, Terraform, Prometheus, Network Security, Flask, React, Node.js, PostgreSQL, MongoDB."),
     link("https://github.com/FIU-INIT-2026-Shellhacks/privvy", img("privvy", "Privvy, a ShellHacks team project: a Chrome extension that flags risky terms before you click agree. A content script finds policy links, a service worker fetches and extracts them, a Supabase Edge Function validates and rate limits, and Gemini returns flags and a summary, cached in Postgres by content hash. I wrote the spec first, guarded fetching against SSRF and cached with no user data.")),
     link("https://github.com/JayCee-secdev/NexusHACK---ShellHacks-2025-Project", img("nexus", "NexusHACKS, a hackathon team finder. I built the backend: a React app calls an Express API backed by PostgreSQL, with server-side sessions in HTTP-only cookies, route modules for auth, users and teams, bcrypt password hashing and Zod validation.")),

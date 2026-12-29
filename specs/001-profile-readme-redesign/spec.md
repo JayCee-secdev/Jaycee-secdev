@@ -85,6 +85,9 @@ An interested reader checks skills and projects, then gets in touch.
 - **FR-013**: Cards MUST vary in size and position. The palette MUST be black and blue, with
   teal only for highlights.
 
+- **FR-014**: Project cards MUST have subtle animation that hides no information and stops for
+  visitors who prefer reduced motion.
+
 ## Success Criteria *(mandatory)*
 
 - **SC-001**: In a 30-second read, a new reader can state the incoming role and top project.
